@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620">
+<rect width="100%" height="100%" fill="white"/><g stroke="#202020" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M380 55 V105 M380 105 H260 V145 M380 105 H500 V145"/>
+<path d="M260 145 l-12 10 24 12 -24 12 24 12 -12 10 V245 M500 145 l-12 10 24 12 -24 12 24 12 -12 10 V245"/>
+<path d="M260 245 V290 H380 V315 M500 245 V315 M380 315 V345 M380 345 H500"/>
+<path d="M260 290 V365 l-12 10 24 12 -24 12 24 12 -12 10 V465"/>
+<path d="M500 315 V365 l-12 10 24 12 -24 12 24 12 -12 10 V465"/>
+<path d="M260 465 V510 M500 465 V510 M260 510 H500"/>
+<path d="M380 345 H420 M420 345 V390 M420 390 H455 M455 365 V415 M455 365 H500"/>
+<path d="M420 390 V445 M455 415 V445"/>
+<path d="M240 290 H315 M315 290 V345 M315 345 H380"/>
+<path d="M380 315 V285 M380 285 H455 V315"/>
+</g><g fill="#202020" font-family="Arial,sans-serif" font-size="22"><text x="345" y="35">+15 V</text><text x="205" y="190">R4</text><text x="195" y="218">390 kΩ</text><text x="520" y="190">R1</text><text x="520" y="218">5.1 kΩ</text><text x="195" y="405">R3</text><text x="185" y="433">330 kΩ</text><text x="520" y="405">R2</text><text x="520" y="433">5.1 kΩ</text><text x="395" y="300">M1</text><text x="395" y="325">BS170</text><text x="175" y="278">Gate</text><text x="525" y="300">Drain</text><text x="525" y="345">Source</text><text x="225" y="550">0 V</text><text x="475" y="550">0 V</text><text x="35" y="590" font-size="18">Common-source amplifier — DC bias circuit (values shown from report)</text></g></svg>
