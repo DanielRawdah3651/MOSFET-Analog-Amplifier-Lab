@@ -10,350 +10,226 @@
 **Authors:** Daniel Rawdah and Lukas Gojcaj  
 **Instructor:** Professor Ozturk
 
----
-
-## Project overview
-
-This repository documents the experiment in the same order as the course handout: establish the common-source amplifier's DC operating point; measure its gain, frequency response, and output resistance; characterize a common-drain source follower; extract the MOSFET parameters; and operate the device as a switch.
-
-The procedure descriptions below are concise summaries of the handout. Experimental values, calculations, observations, and conclusions are transcribed from the submitted lab report. Where the report does not provide a value or a complete derivation, that gap is identified rather than filled with an assumed result.
+Each section below pairs one part of the lab with the handout circuit figure it uses and the results from our lab report. Figure numbers are the handout's own numbering. The report contains measured data and oscilloscope captures only; it has no circuit-simulation results, so none are shown.
 
 ## Objectives
 
-1. Obtain the N-channel enhancement MOSFET parameters, VTN and KN, experimentally.
+1. Obtain the N-channel enhancement MOSFET parameters, V<sub>TN</sub> and K<sub>N</sub>, experimentally.
 2. Find the Q-point of the common-source amplifier.
-3. Measure common-source voltage gain and output resistance.
-4. Investigate common-source frequency response.
-5. Measure source-follower voltage gain and output resistance.
-6. Use the N-channel enhancement MOSFET as a switch.
+3. Find the voltage gain and output resistance of the common-source amplifier.
+4. Examine the frequency response of the common-source amplifier.
+5. Find the voltage gain and output resistance of the source follower.
+6. Use the MOSFET as a switch.
 
 ## Equipment
 
-- BS170 N-channel enhancement-mode MOSFET
-- Kikusui PAB 32-1.2 DC power supply
-- Tenma 72-410A true-RMS digital multimeter
-- Agilent MSO-X 2012A oscilloscope
-- Breadboard, resistors, potentiometers, and capacitors
+BS170 N-channel enhancement MOSFET, Kikusui PAB 32-1.2 DC power supply, Tenma 72-410A true-RMS multimeter, Agilent MSO-X 2012A oscilloscope, breadboard, resistors, potentiometers, and capacitors.
+
+## Map of lab parts, figures, and results
+
+| Handout part | Circuit | Report results |
+|---|---|---|
+| Part I, Q-point | Fig. 2 | Part 1 table, graphs, percent errors |
+| Part II-i, voltage gain | Fig. 3 | Gain 28.1 vs 27.93, max output 265 vs 285 mVp-p |
+| Part II-ii, frequency response | Fig. 3 circuit | Observation only, no numeric cutoffs |
+| Part II-iii, output resistance | Figs. 5 and 6 | 2.7 kΩ, 295 vs 263.5 mVp-p |
+| Part III-i, source follower DC | Fig. 9 | Part 3 table, graphs, percent errors |
+| Part III-ii, voltage gain | Fig. 10 | Gain 1.11 vs 1 |
+| Part III-iii, output resistance | Figs. 12 and 13 | 230 Ω, 105 vs 107 mVp-p |
+| Part IV, V<sub>TN</sub> and K<sub>N</sub> | Uses Part I and Part III data | K<sub>N</sub> 4.36 mA/V², V<sub>TN</sub> 1.37 V |
+| Part V, switch | Fig. 14 | Inverter (NOT gate) |
 
 ---
 
-# Part I — Common-source amplifier DC measurements
-
-## Circuit
-
-The handout's Figure 2 is the common-source DC bias circuit used to establish the operating point. The divider biases the gate; the drain and source resistors establish the DC operating conditions.
+# Part I — Common-source DC measurements
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part1_cs_bias_schematic.svg" width="420" alt="Common-source DC bias circuit">
+  <img src="MOSFET_Lab_Images/images/handout_fig2_cs_dc_bias_circuit.png" width="380" alt="Handout Figure 2: common-source DC bias circuit"><br>
+  <sub><b>Fig. 2.</b> Common-source DC bias circuit.</sub>
 </p>
-
-## Procedure followed
-
-1. Assemble the Figure 2 common-source bias circuit.
-2. Measure the gate-divider resistors, drain resistor, and source resistor.
-3. Measure VDD, VG, VGS, VDS, VS, and VRD.
-4. Record the DC operating-point measurements.
-
-## Experimental results
-
-| Quantity | Experimental value |
-|---|---:|
-| VG | 6.72 V |
-| VGS | 1.84 V |
-| VDS | 5.06 V |
-| VRD | 5.00 V |
-| VS | 4.97 V |
-
-<p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part1_overall_values.png" width="520" alt="Part I measured overall values">
-</p>
-
-### Reported comparison with theoretical values
 
 | Measurement | Experimental | Theoretical | Percent error |
 |---|---:|---:|---:|
-| VG | 6.72 V | 6.875 V | −2.25% |
-| VGS | 1.84 V | 2.14 V | −14.02% |
-| VDS | 5.06 V | 5.52 V | −8.33% |
-| VRD | 5.00 V | 4.74 V | 5.49% |
-| VS | 4.97 V | 4.739 V | 4.87% |
+| V<sub>G</sub> | 6.72 V | 6.875 V | −2.25% |
+| V<sub>GS</sub> | 1.84 V | 2.14 V | −14.02% |
+| V<sub>DS</sub> | 5.06 V | 5.52 V | −8.33% |
+| V<sub>RD</sub> | 5.00 V | 4.74 V | 5.49% |
+| V<sub>S</sub> | 4.97 V | 4.739 V | 4.87% |
 
-The report states that all five percent errors were within 15%, indicating desirable agreement with the theoretical values.
+All five errors were within 15%, which the report describes as desirable agreement.
 
-### Recorded plots
+<p align="center">
+  <img src="MOSFET_Lab_Images/images/report_part1_overall_values.png" width="420" alt="Part 1 overall values from the report"><br>
+  <sub>Part 1 overall values, from the report.</sub>
+</p>
 
 <table>
   <tr>
-    <td align="center"><img src="MOSFET_Lab_Images/images/report_part1_vds_graph.png" width="300" alt="Part I VDS graph"><br><sub>VDS graph</sub></td>
-    <td align="center"><img src="MOSFET_Lab_Images/images/report_part1_vrd_graph.png" width="300" alt="Part I VRD graph"><br><sub>VRD graph</sub></td>
-    <td align="center"><img src="MOSFET_Lab_Images/images/report_part1_vgs_graph.png" width="300" alt="Part I VGS graph"><br><sub>VGS graph</sub></td>
+    <td align="center"><img src="MOSFET_Lab_Images/images/report_part1_vds_graph.png" width="300" alt="Part 1 VDS graph"><br><sub>V<sub>DS</sub> graph</sub></td>
+    <td align="center"><img src="MOSFET_Lab_Images/images/report_part1_vrd_graph.png" width="300" alt="Part 1 VRD graph"><br><sub>V<sub>RD</sub> graph</sub></td>
+    <td align="center"><img src="MOSFET_Lab_Images/images/report_part1_vgs_graph.png" width="300" alt="Part 1 VGS graph"><br><sub>V<sub>GS</sub> graph</sub></td>
   </tr>
 </table>
 
 ---
 
-# Part II — Common-source amplifier AC measurements
+# Part II — Common-source AC measurements
 
-Part II uses the common-source amplifier after adding the AC coupling and bypass components shown in the handout. It contains three separate investigations.
-
-## II-A. Voltage gain and maximum unclipped output
-
-### Circuit configuration
-
-The voltage-gain setup is the common-source circuit with an AC input, coupling capacitors, source bypass capacitor, and load resistor. The DC bias network from Part I remains the basis of the amplifier.
+## II-i. Voltage gain and maximum unclipped output
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part1_cs_bias_schematic.svg" width="360" alt="Common-source bias network used as the basis for the AC amplifier">
+  <img src="MOSFET_Lab_Images/images/handout_fig3_cs_voltage_gain_circuit.png" width="460" alt="Handout Figure 3: common-source voltage gain circuit"><br>
+  <sub><b>Fig. 3.</b> Common-source amplifier with coupling and bypass capacitors and load.</sub>
 </p>
 
-### Procedure followed
-
-- Apply a small 1 kHz sinusoidal input.
-- Confirm that the output is not clipped or distorted.
-- Measure the input and load-output signal amplitudes.
-- Calculate measured and theoretical voltage gain.
-- Increase the input until the output begins to distort.
-- Compare the observed maximum output with the AC load-line prediction.
-
-### Experimental results and calculations
-
-Measured gain:
-
 ```text
-Av(measured) = vL / vsignal
-             = 562 mV / 20 mV
-             = 28.1
+Av(measured)    = 562 mV / 20 mV    = 28.1
+Av(theoretical) = 558.6 mV / 20 mV  = 27.93
+Percent error   = (28.1 - 27.93) / 27.93 x 100 = 0.61%
 ```
 
-Theoretical gain reported: **27.93**, calculated in the report as 558.6 mV / 20 mV.
-
-Percent error:
-
-```text
-(28.1 - 27.93) / 27.93 × 100 = 0.61%
-```
-
-The report states that the output began to distort at approximately **265 mVp-p**. The theoretical maximum from AC-load-line analysis was **285 mVp-p**.
-
-```text
-(265 mV - 285 mV) / 285 mV × 100 = -7.02%
-```
+The output began to distort at about **265 mVp-p**, against **285 mVp-p** from the AC load-line analysis, a −7.02% error.
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part2_cs_gain_capture.png" width="620" alt="Common-source gain oscilloscope capture">
-  <br><sub>Oscilloscope capture for the common-source gain measurement.</sub>
+  <img src="MOSFET_Lab_Images/images/report_part2_cs_gain_capture.png" width="620" alt="Common-source gain oscilloscope capture"><br>
+  <sub>Part 2 (i): oscilloscope capture.</sub>
 </p>
 
-## II-B. Frequency response
+## II-ii. Frequency response
 
-### Procedure followed
+The frequency was raised well above and lowered well below 1 kHz with the input amplitude held constant. In both cases the gain fell once the frequency left the midband range, which is how the cutoff behavior was identified. The report gives no numeric cutoff frequencies or frequency-response table, so none are listed here.
 
-- Begin with a 1 kHz sinusoidal input and keep the input amplitude constant.
-- Increase the frequency from 1 kHz and observe the output.
-- Decrease the frequency from 1 kHz toward 0 Hz and observe the output.
-- Record how the output amplitude changes outside the midband region.
+## II-iii. Output resistance
 
-### Observation in the report
+<table>
+  <tr>
+    <td align="center"><img src="MOSFET_Lab_Images/images/handout_fig5_cs_open_circuit_output_circuit.png" width="400" alt="Handout Figure 5: open-circuit output"><br><sub><b>Fig. 5.</b> Open-circuit output measurement.</sub></td>
+    <td align="center"><img src="MOSFET_Lab_Images/images/handout_fig6_cs_output_resistance_circuit.png" width="400" alt="Handout Figure 6: output resistance with variable resistor"><br><sub><b>Fig. 6.</b> Variable resistor R<sub>x</sub> added at the output.</sub></td>
+  </tr>
+</table>
 
-The report states that the gain decreased when the frequency was increased well above or decreased well below the midband range. These changes were used to identify the amplifier's cutoff-frequency behavior.
-
-**Data limitation:** The submitted report describes the observation but does not provide numerical upper and lower cutoff frequencies or a frequency-response data table. No cutoff values are inferred here.
-
-## II-C. Output resistance
-
-### Procedure followed
-
-- Measure the open-circuit output signal, vOC, with no load connected.
-- Connect a variable load resistor and adjust it until the output falls to approximately half of vOC.
-- Remove and measure that resistance; it represents the output resistance under the handout's measurement method.
-
-### Experimental result
-
-The report states that approximately **2.7 kΩ** reduced the output to about half its open-circuit value. The reported measured output was **295 mVp-p**, and the theoretical value was **263.5 mVp-p**.
-
-The report gives the percent difference as **11.91%**.
+A resistance of about **2.7 kΩ** cut the output to about half its open-circuit value. The report gives a measured output of 295 mVp-p against a theoretical 263.5 mVp-p. Its percent-error line is (14.75 − 13.18) / 13.18 × 100 = **11.91%**.
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part2_cs_output_resistance_capture.png" width="620" alt="Common-source output-resistance oscilloscope capture">
-  <br><sub>Oscilloscope capture for the common-source output-resistance measurement.</sub>
+  <img src="MOSFET_Lab_Images/images/report_part2_cs_output_resistance_capture.png" width="620" alt="Common-source output resistance oscilloscope capture"><br>
+  <sub>Part 2 (iii): oscilloscope capture.</sub>
 </p>
 
 ---
 
-# Part III — Common-drain (source-follower) amplifier
+# Part III — Common-drain (source follower)
 
-## III-A. DC measurements
-
-### Circuit
-
-The source follower uses the common-drain configuration shown in the report's recreated bias schematic.
+## III-i. DC measurements
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part3_sf_bias_schematic.svg" width="420" alt="Common-drain source-follower DC bias circuit">
+  <img src="MOSFET_Lab_Images/images/handout_fig9_sf_dc_bias_circuit.png" width="380" alt="Handout Figure 9: source follower DC circuit"><br>
+  <sub><b>Fig. 9.</b> Source follower DC circuit.</sub>
 </p>
-
-### Procedure followed
-
-1. Assemble the source-follower DC circuit.
-2. Measure the gate-divider and source resistors.
-3. Measure VDD, VG, VGS, VDS, and VS.
-4. Record the DC operating point.
-
-### Experimental results
-
-| Quantity | Experimental value |
-|---|---:|
-| VG | 9.01 V |
-| VGS | 1.70 V |
-| VDS | 7.80 V |
-| VS | 7.30 V |
-
-<p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part3_overall_values.png" width="520" alt="Part III measured overall values">
-</p>
-
-### Reported comparison with theoretical values
 
 | Measurement | Experimental | Theoretical | Percent error |
 |---|---:|---:|---:|
-| VG | 9.01 V | 9.0 V | 0.11% |
-| VGS | 1.70 V | 2.1 V | −19.05% |
-| VDS | 7.80 V | 8.1 V | −3.70% |
-| VS | 7.30 V | 6.904 V | 5.74% |
+| V<sub>G</sub> | 9.01 V | 9.0 V | 0.11% |
+| V<sub>GS</sub> | 1.70 V | 2.1 V | −19.05% |
+| V<sub>DS</sub> | 7.80 V | 8.1 V | −3.70% |
+| V<sub>S</sub> | 7.30 V | 6.904 V | 5.74% |
 
-The report describes the measured values as aligning well with the theoretical values. The VGS entry is nevertheless a **−19.05%** difference, as shown in the report's own table.
+The report says these values align well with theory. The V<sub>GS</sub> difference is −19.05%, as its own table shows.
 
-### Recorded plots
+<p align="center">
+  <img src="MOSFET_Lab_Images/images/report_part3_overall_values.png" width="420" alt="Part 3 overall values from the report"><br>
+  <sub>Part 3 overall values, from the report.</sub>
+</p>
 
 <table>
   <tr>
-    <td align="center"><img src="MOSFET_Lab_Images/images/report_part3_vds_graph.png" width="360" alt="Part III VDS graph"><br><sub>VDS graph</sub></td>
-    <td align="center"><img src="MOSFET_Lab_Images/images/report_part3_vgs_graph.png" width="360" alt="Part III VGS graph"><br><sub>VGS graph</sub></td>
+    <td align="center"><img src="MOSFET_Lab_Images/images/report_part3_vds_graph.png" width="360" alt="Part 3 VDS graph"><br><sub>V<sub>DS</sub> graph</sub></td>
+    <td align="center"><img src="MOSFET_Lab_Images/images/report_part3_vgs_graph.png" width="360" alt="Part 3 VGS graph"><br><sub>V<sub>GS</sub> graph</sub></td>
   </tr>
 </table>
 
-## III-B. Voltage gain
+## III-ii. Voltage gain
 
-### Procedure followed
+<p align="center">
+  <img src="MOSFET_Lab_Images/images/handout_fig10_sf_voltage_gain_circuit.png" width="460" alt="Handout Figure 10: source follower voltage gain circuit"><br>
+  <sub><b>Fig. 10.</b> Source follower voltage gain circuit.</sub>
+</p>
 
-- Configure the source follower for AC gain measurement.
-- Apply a 1 kHz sinusoidal input.
-- Check that the output is not clipped or distorted.
-- Measure input and output amplitudes and calculate Av = vL / vsignal.
-
-### Experimental result
-
-The report says a **100 mVp-p** input was used to demonstrate a gain near unity. It reports:
+With a 100 mVp-p input the input and output amplitudes were nearly the same.
 
 ```text
-Av(measured) = 111.25 mV / 100 mV = 1.11
+Av(measured)    = 111.25 mV / 100 mV = 1.11
 Av(theoretical) = 1
-Percent error = (1.11 - 1) / 1 × 100 = 11%
+Percent error   = (1.11 - 1) / 1 x 100 = 11%
 ```
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part3_sf_gain_capture.png" width="620" alt="Source-follower gain oscilloscope capture">
-  <br><sub>Oscilloscope capture for the source-follower gain measurement.</sub>
+  <img src="MOSFET_Lab_Images/images/report_part3_sf_gain_capture.png" width="620" alt="Source follower gain oscilloscope capture"><br>
+  <sub>Part 3 (ii): oscilloscope capture.</sub>
 </p>
 
-## III-C. Output resistance
+## III-iii. Output resistance
 
-### Procedure followed
+<table>
+  <tr>
+    <td align="center"><img src="MOSFET_Lab_Images/images/handout_fig12_sf_open_circuit_output_circuit.png" width="380" alt="Handout Figure 12: source follower open-circuit output"><br><sub><b>Fig. 12.</b> Open-circuit output measurement.</sub></td>
+    <td align="center"><img src="MOSFET_Lab_Images/images/handout_fig13_sf_output_resistance_circuit.png" width="420" alt="Handout Figure 13: source follower output resistance"><br><sub><b>Fig. 13.</b> Variable resistor R<sub>x</sub> added at the output.</sub></td>
+  </tr>
+</table>
 
-- Apply a 200 mVp-p input and measure the open-circuit output.
-- Connect the variable load and adjust it until the output is approximately half the open-circuit value.
-- Remove and measure the load resistance.
-
-### Experimental result
-
-The report states that a **230 Ω** load produced an output of **105 mVp-p** from a **200 mVp-p** input. The theoretical half-output value was **107 mVp-p**.
+The input was raised from 100 mVp-p to 200 mVp-p. A **230 Ω** load gave an output of **105 mVp-p**, against a theoretical 107 mVp-p.
 
 ```text
-Measured ratio   = 105 / 200 = 0.525
+Measured ratio    = 105 / 200 = 0.525
 Theoretical ratio = 107 / 200 = 0.535
-Percent error     = (0.525 - 0.535) / 0.535 × 100 = -1.87%
+Percent error     = (0.525 - 0.535) / 0.535 x 100 = -1.87%
 ```
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part3_sf_output_resistance_capture.png" width="620" alt="Source-follower output-resistance oscilloscope capture">
-  <br><sub>Oscilloscope capture for the source-follower output-resistance measurement.</sub>
+  <img src="MOSFET_Lab_Images/images/report_part3_sf_output_resistance_capture.png" width="620" alt="Source follower output resistance oscilloscope capture"><br>
+  <sub>Part 3 (iii): oscilloscope capture.</sub>
 </p>
 
 ---
 
-# Part IV — Experimental extraction of VTN and KN
+# Part IV — Extracting V<sub>TN</sub> and K<sub>N</sub>
 
-The handout's appendix uses the MOSFET saturation-region relationship:
+The two parameters were calculated from the saturation-region drain-current relationship, using the V<sub>GS</sub> and I<sub>D</sub> values from Part I and Part III.
 
-```text
-ID = KN (VGS - VTN)²
-```
-
-Using two measured operating points, the handout derives VTN from the ratio of the drain currents and then calculates KN from either operating point:
-
-```text
-VTN = [VGS1 - √(ID1 / ID2) · VGS2] / [1 - √(ID1 / ID2)]
-
-KN = ID1 / (VGS1 - VTN)²
-   = ID2 / (VGS2 - VTN)²
-```
-
-### Results reported
-
-| Data set | KN | VTN |
+| Part | K<sub>N</sub> | V<sub>TN</sub> |
 |---|---:|---:|
-| Part I / common-source | 4.36 mA/V² | 1.37 V |
-| Part III / source follower | 4.36 mA/V² | Not stated in the report table |
-
-The report's Part IV table leaves the Part III threshold-voltage cell blank. It is intentionally shown as **not stated**, rather than assigning a value that is not present in the submitted report.
+| 1 (common source) | 4.36 mA/V² | 1.37 V |
+| 3 (source follower) | 4.36 mA/V² | Not stated in the report |
 
 ---
 
 # Part V — MOSFET as a switch
 
-## Circuit
-
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/fig9_mosfet_switch_circuit.jpg" width="420" alt="MOSFET switch circuit">
+  <img src="MOSFET_Lab_Images/images/handout_fig14_mosfet_switch_circuit.png" width="340" alt="Handout Figure 14: MOSFET switch circuit"><br>
+  <sub><b>Fig. 14.</b> MOSFET switch circuit.</sub>
 </p>
 
-The handout specifies a 1 kHz pulse input of 5.0 Vp-p and simultaneous oscilloscope display of input and output.
+A pulse wave was applied at the input. The output was the inverse of the input, so the circuit is an **inverter (NOT gate)**: the input controls the switch and the output is its negative.
 
-### Procedure followed
-
-1. Assemble the MOSFET switch circuit.
-2. Apply the 1 kHz, 5.0 Vp-p pulse input.
-3. Display and measure the input and output signals simultaneously.
-4. Compare the two waveforms to identify the logic function.
-
-### Result and interpretation
-
-The report identifies the circuit as an **inverter (NOT gate)**: the output is the inverse of the input.
-
-<p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part5_switch_capture.png" width="620" alt="MOSFET switch input and output oscilloscope capture">
-  <br><sub>Oscilloscope capture of the switch input and output.</sub>
-</p>
-
-<p align="center">
-  <img src="MOSFET_Lab_Images/images/report_part5_conclusion_capture.png" width="620" alt="Additional Part V oscilloscope capture in the report">
-  <br><sub>Additional oscilloscope capture included in the report conclusion.</sub>
-</p>
+<table>
+  <tr>
+    <td align="center"><img src="MOSFET_Lab_Images/images/report_part5_switch_capture.png" width="440" alt="Switch input and output oscilloscope capture"><br><sub>Part 5 results capture.</sub></td>
+    <td align="center"><img src="MOSFET_Lab_Images/images/report_part5_conclusion_capture.png" width="440" alt="Part 5 oscilloscope capture from the conclusion"><br><sub>Part 5 conclusion capture.</sub></td>
+  </tr>
+</table>
 
 ---
 
-## Overall conclusion
+## Conclusion
 
-The experiment demonstrated the BS170 MOSFET in common-source amplification, source-follower buffering, and switching applications. The common-source amplifier produced a measured gain of 28.1, close to the reported theoretical gain of 27.93. The source follower produced a measured gain of 1.11, near unity. The output-resistance measurements used the half-output method, and the switching experiment produced an inverted output waveform consistent with a NOT gate.
+The lab used the BS170 as a common-source amplifier (gain 28.1 against 27.93 theoretical), a source follower (gain 1.11, near unity), and a switch that behaves as a NOT gate. Both output resistances were found with the half-output method. The report notes that the MOSFET can be used in logic circuits, as Part 5 shows.
 
 ## Repository contents
 
-- `README.md` — experiment walkthrough, results, calculations, figures, and conclusions.
-- `MOSFET_Lab_Images/images/` — circuit diagrams, measured-value screenshots, graphs, and oscilloscope captures.
+- `README.md` — walkthrough, results, and figures.
+- `MOSFET_Lab_Images/images/` — handout circuit figures (`handout_fig*.png`) and report graphs, captures, and value screenshots (`report_*.png`).
 
 ## Source and attribution
 
-- **Procedure and circuit configurations:** *EECE-306 Electronic Systems II, Experiment 2: MOSFET Analog Amplifiers* course handout, Manhattan University, Spring 2026.
-- **Experimental values, oscilloscope captures, calculations, and observations:** Daniel Rawdah and Lukas Gojcaj, *MOSFET Analog Amplifiers*, May 4, 2026.
-
-The two bias schematics in this repository are redrawn from the lab report. The other included figures are report screenshots and captures. The repository summarizes the handout and does not replace the official course document.
+- **Circuit figures and procedure:** *EECE-306 Electronic Systems II, Experiment 2: MOSFET Analog Amplifiers*, Manhattan University, Spring 2026 course handout. The circuit figures are reproduced from the handout for reference, and this repository does not replace the official document.
+- **Measurements, captures, calculations, and observations:** Daniel Rawdah and Lukas Gojcaj, *MOSFET Analog Amplifiers*, May 4, 2026.
