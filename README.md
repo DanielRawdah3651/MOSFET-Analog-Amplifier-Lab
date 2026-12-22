@@ -5,10 +5,6 @@
   Electronics 2 · Manhattan University · May 4, 2026
 </p>
 
-<p align="center">
-  <sub><b>Fig. 2.</b> Common-source amplifier: V<sub>DD</sub> = 15 V, R<sub>G1</sub> = 390 kΩ, R<sub>G2</sub> = 330 kΩ, R<sub>D</sub> = 5.1 kΩ, R<sub>S</sub> = 5.1 kΩ, C<sub>C1</sub> = C<sub>C2</sub> = 4.7 µF, C<sub>S</sub> = 68 µF, R<sub>L</sub> = 15 kΩ.</sub>
-</p>
-
 ---
 
 ## Overview
@@ -24,9 +20,6 @@ This lab characterizes a BS170 N-channel enhancement-mode MOSFET in three roles:
 - Use the MOSFET as a switch.
 
 ## Part 1: Common-Source Bias Point
-<p align="center">
-  <sub><b>Fig. 1.</b> Common-source DC bias circuit with V<sub>G</sub>, V<sub>GS</sub>, V<sub>DS</sub>, V<sub>RD</sub>, and V<sub>S</sub> measurement points.</sub>
-</p>
 
 | Measurement | Experimental (V) | Theoretical (V) | Percent error |
 |---|---|---|---|
@@ -38,14 +31,64 @@ This lab characterizes a BS170 N-channel enhancement-mode MOSFET in three roles:
 
 All DC values were within 15% of theory.
 
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="300" alt="Part 1 V_DS graph" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part1_vds_graph.png" /><br />
+      <sub><b>Part 1.</b> V<sub>DS</sub> graph.</sub>
+    </td>
+    <td align="center">
+      <img width="300" alt="Part 1 V_RD graph" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part1_vrd_graph.png" /><br />
+      <sub><b>Part 1.</b> V<sub>RD</sub> graph.</sub>
+    </td>
+    <td align="center">
+      <img width="300" alt="Part 1 V_GS graph" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part1_vgs_graph.png" /><br />
+      <sub><b>Part 1.</b> V<sub>GS</sub> graph.</sub>
+    </td>
+  </tr>
+</table>
+
+## Part 2: Common-Source Gain, Frequency Response, Output Resistance
+
 - **Voltage gain:** 28.1 measured (562 mV / 20 mV) against 27.93 theoretical, a 0.61% error.
 - **Maximum unclipped output:** the output began to distort at about 265 mVp-p of input, against 285 mVp-p from AC load-line analysis, a −7.02% error.
 - **Frequency response:** gain fell when the frequency was raised well above or lowered well below the midband range, which located the cutoff frequencies.
 - **Output resistance:** a resistance of about 2.7 kΩ brought the output to half its open-circuit value (295 mVp-p measured against 263.5 mVp-p theoretical, an 11.91% difference).
 
-<p align="center">
-  <sub><b>Fig. 8.</b> Source follower with a 500 Ω potentiometer at the output, adjusted until the output falls to v<sub>OC</sub>/2.</sub>
-</p>
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="440" alt="Common-source gain oscilloscope capture" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part2_cs_gain_capture.png" /><br />
+      <sub><b>Part 2 (i).</b> Common-source voltage gain measurement.</sub>
+    </td>
+    <td align="center">
+      <img width="440" alt="Common-source output resistance oscilloscope capture" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part2_cs_output_resistance_capture.png" /><br />
+      <sub><b>Part 2 (iii).</b> Common-source output resistance measurement.</sub>
+    </td>
+  </tr>
+</table>
+
+## Part 3: Common-Drain (Source Follower)
+
+| Measurement | Experimental (V) | Theoretical (V) | Percent error |
+|---|---|---|---|
+| V<sub>G</sub> | 9.01 | 9.0 | 0.11% |
+| V<sub>GS</sub> | 1.7 | 2.1 | −19.05% |
+| V<sub>DS</sub> | 7.8 | 8.1 | −3.70% |
+| V<sub>S</sub> | 7.3 | 6.904 | 5.74% |
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="380" alt="Part 3 V_DS graph" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part3_vds_graph.png" /><br />
+      <sub><b>Part 3.</b> V<sub>DS</sub> graph.</sub>
+    </td>
+    <td align="center">
+      <img width="380" alt="Part 3 V_GS graph" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part3_vgs_graph.png" /><br />
+      <sub><b>Part 3.</b> V<sub>GS</sub> graph.</sub>
+    </td>
+  </tr>
+</table>
 
 - **Voltage gain:** about 1.11 measured (111.25 mV / 100 mV) against an ideal gain of 1, with a 100 mVp-p input.
 - **Output resistance:** with a 230 Ω resistor the output halved, from 200 mVp-p to 105 mVp-p measured against 107 mVp-p theoretical, a −1.87% error.
