@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620">
+<rect width="100%" height="100%" fill="white"/><g stroke="#202020" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M380 55 V105 M380 105 H260 V145 M380 105 H500 V145 M500 145 V315"/>
+<path d="M260 145 l-12 10 24 12 -24 12 24 12 -12 10 V245 M260 245 V300"/>
+<path d="M260 300 V355 l-12 10 24 12 -24 12 24 12 -12 10 V470"/>
+<path d="M500 315 V365 l-12 10 24 12 -24 12 24 12 -12 10 V470"/>
+<path d="M260 470 V510 M500 470 V510"/>
+<path d="M260 300 H380 V325 M380 325 H420 M420 325 V370 M420 370 H455 M455 350 V410 M455 350 H500"/>
+<path d="M420 370 V445 M455 410 V445 M500 315 V350"/>
+<path d="M260 300 H315 V370 H380"/>
+</g><g fill="#202020" font-family="Arial,sans-serif" font-size="22"><text x="345" y="35">+15 V</text><text x="195" y="190">R4</text><text x="185" y="218">220 kΩ</text><text x="195" y="405">R3</text><text x="185" y="433">330 kΩ</text><text x="520" y="405">R2</text><text x="520" y="433">15 kΩ</text><text x="395" y="300">M1</text><text x="395" y="325">BS170</text><text x="175" y="278">Gate</text><text x="525" y="300">Drain</text><text x="525" y="345">Source</text><text x="225" y="550">0 V</text><text x="475" y="550">0 V</text><text x="35" y="590" font-size="18">Common-drain (source follower) — DC bias circuit (values shown from report)</text></g></svg>
