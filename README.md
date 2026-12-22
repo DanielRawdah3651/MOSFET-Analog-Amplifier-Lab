@@ -31,6 +31,15 @@ This lab characterizes a BS170 N-channel enhancement-mode MOSFET in three roles:
 
 All DC values were within 15% of theory.
 
+<p align="center">
+  <img width="360" alt="Common-source DC bias schematic from the lab report" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part1_cs_bias_schematic.svg" /><br />
+  <sub><b>Part 1.</b> Common-source DC bias circuit, redrawn from the report's schematic.</sub>
+</p>
+<p align="center">
+  <img width="420" alt="Part 1 overall measured values" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part1_overall_values.png" /><br />
+  <sub><b>Part 1.</b> Overall measured DC values.</sub>
+</p>
+
 <table align="center">
   <tr>
     <td align="center">
@@ -69,6 +78,15 @@ All DC values were within 15% of theory.
 </table>
 
 ## Part 3: Common-Drain (Source Follower)
+
+<p align="center">
+  <img width="360" alt="Source-follower DC bias schematic from the lab report" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part3_sf_bias_schematic.svg" /><br />
+  <sub><b>Part 3.</b> Common-drain/source-follower DC bias circuit, redrawn from the report's schematic.</sub>
+</p>
+<p align="center">
+  <img width="420" alt="Part 3 overall measured values" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part3_overall_values.png" /><br />
+  <sub><b>Part 3.</b> Overall measured DC values.</sub>
+</p>
 
 | Measurement | Experimental (V) | Theoretical (V) | Percent error |
 |---|---|---|---|
@@ -125,6 +143,11 @@ With a 5 V p-p pulse input, the output was the inverse of the input, so the circ
 <p align="center">
   <img width="560" alt="Switch oscilloscope capture" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part5_switch_capture.png" /><br />
   <sub><b>Part 5.</b> Oscilloscope capture of the switch circuit input and output.</sub>
+</p>
+
+<p align="center">
+  <img width="560" alt="Part 5 oscilloscope capture from the report conclusion" src="https://raw.githubusercontent.com/DanielRawdah3651/MOSFET-Analog-Amplifier-Lab/main/MOSFET_Lab_Images/images/report_part5_conclusion_capture.png" /><br />
+  <sub><b>Part 5.</b> Additional oscilloscope capture included in the report conclusion.</sub>
 </p>
 
 ## Equipment
