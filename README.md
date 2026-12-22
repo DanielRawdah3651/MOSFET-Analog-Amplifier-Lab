@@ -44,7 +44,7 @@ BS170 N-channel enhancement MOSFET, Kikusui PAB 32-1.2 DC power supply, Tenma 72
 # Part I — Common-source DC measurements
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/handout_fig2_cs_dc_bias_circuit.png" width="380" alt="Handout Figure 2: common-source DC bias circuit"><br>
+  <img src="MOSFET_Circuit_Images/images/handout_fig2_cs_dc_bias_circuit.png" width="380" alt="Handout Figure 2: common-source DC bias circuit"><br>
   <sub><b>Fig. 2.</b> Common-source DC bias circuit.</sub>
 </p>
 
@@ -78,7 +78,7 @@ All five errors were within 15%, which the report describes as desirable agreeme
 ## II-i. Voltage gain and maximum unclipped output
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/handout_fig3_cs_voltage_gain_circuit.png" width="460" alt="Handout Figure 3: common-source voltage gain circuit"><br>
+  <img src="MOSFET_Circuit_Images/images/handout_fig3_cs_voltage_gain_circuit.png" width="460" alt="Handout Figure 3: common-source voltage gain circuit"><br>
   <sub><b>Fig. 3.</b> Common-source amplifier with coupling and bypass capacitors and load.</sub>
 </p>
 
@@ -103,8 +103,8 @@ The frequency was raised well above and lowered well below 1 kHz with the input 
 
 <table>
   <tr>
-    <td align="center"><img src="MOSFET_Lab_Images/images/handout_fig5_cs_open_circuit_output_circuit.png" width="400" alt="Handout Figure 5: open-circuit output"><br><sub><b>Fig. 5.</b> Open-circuit output measurement.</sub></td>
-    <td align="center"><img src="MOSFET_Lab_Images/images/handout_fig6_cs_output_resistance_circuit.png" width="400" alt="Handout Figure 6: output resistance with variable resistor"><br><sub><b>Fig. 6.</b> Variable resistor R<sub>x</sub> added at the output.</sub></td>
+    <td align="center"><img src="MOSFET_Circuit_Images/images/handout_fig5_cs_open_circuit_output_circuit.png" width="400" alt="Handout Figure 5: open-circuit output"><br><sub><b>Fig. 5.</b> Open-circuit output measurement.</sub></td>
+    <td align="center"><img src="MOSFET_Circuit_Images/images/handout_fig6_cs_output_resistance_circuit.png" width="400" alt="Handout Figure 6: output resistance with variable resistor"><br><sub><b>Fig. 6.</b> Variable resistor R<sub>x</sub> added at the output.</sub></td>
   </tr>
 </table>
 
@@ -122,7 +122,7 @@ A resistance of about **2.7 kΩ** cut the output to about half its open-circuit 
 ## III-i. DC measurements
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/handout_fig9_sf_dc_bias_circuit.png" width="380" alt="Handout Figure 9: source follower DC circuit"><br>
+  <img src="MOSFET_Circuit_Images/images/handout_fig9_sf_dc_bias_circuit.png" width="380" alt="Handout Figure 9: source follower DC circuit"><br>
   <sub><b>Fig. 9.</b> Source follower DC circuit.</sub>
 </p>
 
@@ -150,7 +150,7 @@ The report says these values align well with theory. The V<sub>GS</sub> differen
 ## III-ii. Voltage gain
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/handout_fig10_sf_voltage_gain_circuit.png" width="460" alt="Handout Figure 10: source follower voltage gain circuit"><br>
+  <img src="MOSFET_Circuit_Images/images/handout_fig10_sf_voltage_gain_circuit.png" width="460" alt="Handout Figure 10: source follower voltage gain circuit"><br>
   <sub><b>Fig. 10.</b> Source follower voltage gain circuit.</sub>
 </p>
 
@@ -171,8 +171,8 @@ Percent error   = (1.11 - 1) / 1 x 100 = 11%
 
 <table>
   <tr>
-    <td align="center"><img src="MOSFET_Lab_Images/images/handout_fig12_sf_open_circuit_output_circuit.png" width="380" alt="Handout Figure 12: source follower open-circuit output"><br><sub><b>Fig. 12.</b> Open-circuit output measurement.</sub></td>
-    <td align="center"><img src="MOSFET_Lab_Images/images/handout_fig13_sf_output_resistance_circuit.png" width="420" alt="Handout Figure 13: source follower output resistance"><br><sub><b>Fig. 13.</b> Variable resistor R<sub>x</sub> added at the output.</sub></td>
+    <td align="center"><img src="MOSFET_Circuit_Images/images/handout_fig12_sf_open_circuit_output_circuit.png" width="380" alt="Handout Figure 12: source follower open-circuit output"><br><sub><b>Fig. 12.</b> Open-circuit output measurement.</sub></td>
+    <td align="center"><img src="MOSFET_Circuit_Images/images/handout_fig13_sf_output_resistance_circuit.png" width="420" alt="Handout Figure 13: source follower output resistance"><br><sub><b>Fig. 13.</b> Variable resistor R<sub>x</sub> added at the output.</sub></td>
   </tr>
 </table>
 
@@ -205,7 +205,7 @@ The two parameters were calculated from the saturation-region drain-current rela
 # Part V — MOSFET as a switch
 
 <p align="center">
-  <img src="MOSFET_Lab_Images/images/handout_fig14_mosfet_switch_circuit.png" width="340" alt="Handout Figure 14: MOSFET switch circuit"><br>
+  <img src="MOSFET_Circuit_Images/images/handout_fig14_mosfet_switch_circuit.png" width="340" alt="Handout Figure 14: MOSFET switch circuit"><br>
   <sub><b>Fig. 14.</b> MOSFET switch circuit.</sub>
 </p>
 
@@ -227,7 +227,8 @@ The lab used the BS170 as a common-source amplifier (gain 28.1 against 27.93 the
 ## Repository contents
 
 - `README.md` — walkthrough, results, and figures.
-- `MOSFET_Lab_Images/images/` — handout circuit figures (`handout_fig*.png`) and report graphs, captures, and value screenshots (`report_*.png`).
+- `MOSFET_Circuit_Images/images/` — handout circuit figures (`handout_fig*.png`).
+- `MOSFET_Lab_Images/images/` — report graphs, captures, and value screenshots (`report_*.png`).
 
 ## Source and attribution
 
