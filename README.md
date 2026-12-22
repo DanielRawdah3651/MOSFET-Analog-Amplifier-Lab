@@ -1,5 +1,14 @@
 <h1 align="center">MOSFET Analog Amplifiers Lab</h1>
 
+<p align="center">
+  <b>BS170 N-Channel Enhancement MOSFET: Common-Source, Common-Drain, and Switch Circuits</b><br />
+  Electronics 2 · Manhattan University · May 4, 2026
+</p>
+
+<p align="center">
+  <sub><b>Fig. 2.</b> Common-source amplifier: V<sub>DD</sub> = 15 V, R<sub>G1</sub> = 390 kΩ, R<sub>G2</sub> = 330 kΩ, R<sub>D</sub> = 5.1 kΩ, R<sub>S</sub> = 5.1 kΩ, C<sub>C1</sub> = C<sub>C2</sub> = 4.7 µF, C<sub>S</sub> = 68 µF, R<sub>L</sub> = 15 kΩ.</sub>
+</p>
+
 ---
 
 ## Overview
@@ -15,6 +24,10 @@ This lab characterizes a BS170 N-channel enhancement-mode MOSFET in three roles:
 - Use the MOSFET as a switch.
 
 ## Part 1: Common-Source Bias Point
+<p align="center">
+  <sub><b>Fig. 1.</b> Common-source DC bias circuit with V<sub>G</sub>, V<sub>GS</sub>, V<sub>DS</sub>, V<sub>RD</sub>, and V<sub>S</sub> measurement points.</sub>
+</p>
+
 | Measurement | Experimental (V) | Theoretical (V) | Percent error |
 |---|---|---|---|
 | V<sub>G</sub> | 6.72 | 6.875 | −2.25% |
@@ -29,6 +42,10 @@ All DC values were within 15% of theory.
 - **Maximum unclipped output:** the output began to distort at about 265 mVp-p of input, against 285 mVp-p from AC load-line analysis, a −7.02% error.
 - **Frequency response:** gain fell when the frequency was raised well above or lowered well below the midband range, which located the cutoff frequencies.
 - **Output resistance:** a resistance of about 2.7 kΩ brought the output to half its open-circuit value (295 mVp-p measured against 263.5 mVp-p theoretical, an 11.91% difference).
+
+<p align="center">
+  <sub><b>Fig. 8.</b> Source follower with a 500 Ω potentiometer at the output, adjusted until the output falls to v<sub>OC</sub>/2.</sub>
+</p>
 
 - **Voltage gain:** about 1.11 measured (111.25 mV / 100 mV) against an ideal gain of 1, with a 100 mVp-p input.
 - **Output resistance:** with a 230 Ω resistor the output halved, from 200 mVp-p to 105 mVp-p measured against 107 mVp-p theoretical, a −1.87% error.
