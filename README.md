@@ -108,7 +108,7 @@ The frequency was raised well above and lowered well below 1 kHz with the input 
   </tr>
 </table>
 
-A resistance of about **2.7 kΩ** cut the output to about half its open-circuit value. The report gives a measured output of 295 mVp-p against a theoretical 263.5 mVp-p. Its percent-error line is (14.75 − 13.18) / 13.18 × 100 = **11.91%**.
+A resistance of about **2.7 kΩ** cut the output to about half its open-circuit value. The report gives a measured output of 295 mVp-p against a theoretical 263.5 mVp-p. Dividing each output by the 20 mVp-p input gives a measured value of 14.75 and a theoretical value of 13.18. The report's percent-error line, (14.75 − 13.18) / 13.18 × 100 = **11.91%**, compares those two output-to-input ratios (measured vs theoretical). It is not a percent error in the output resistance itself.
 
 <p align="center">
   <img src="MOSFET_Lab_Images/images/report_part2_cs_output_resistance_capture.png" width="620" alt="Common-source output resistance oscilloscope capture"><br>
